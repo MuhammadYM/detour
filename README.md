@@ -89,6 +89,10 @@ python -m agents.run "Scan for conjunction threats to satellite 25544 in the nex
 ### 4. Agent System (without GPU — dev mode)
 
 ```bash
+# Run setup script
+chmod +x scripts/setup_dev.sh
+./scripts/setup_dev.sh
+
 # Set OPENAI fallback in .env
 NEMOTRON_BASE_URL=https://api.openai.com/v1
 NEMOTRON_API_KEY=sk-...

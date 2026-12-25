@@ -67,15 +67,23 @@ class LLMConfig:
         context-window space remains after the input tokens.  This
         avoids 400 errors when accumulated agent context is large.
         """
-        return {
+        kwargs = {
             "base_url": self.base_url,
             "api_key": self.api_key,
             "model": self.model,
             "temperature": self.temperature,
-            "extra_body": {
-                "chat_template_kwargs": {"enable_thinking": False},
-            },
         }
+
+        # vLLM / non-OpenAI backends can accept extra parameters like
+        # chat_template_kwargs. The official OpenAI API rejects unknown
+        # fields with a 400 error, so we only send this for non-OpenAI
+        # endpoints.
+        if "api.openai.com" not in (self.base_url or ""):
+            kwargs["extra_body"] = {
+                "chat_template_kwargs": {"enable_thinking": False},
+            }
+
+        return kwargs
 
 
 # Quick presets
